@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: userpoc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: userpoc
+  template:
+    metadata:
+      labels:
+        app: userpoc
+    spec:
+      containers:
+        - name: userpoc
+          image: userpoc:1.2
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: user-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: userpoc-service
+spec:
+  #type: NodePort
+  type: LoadBalancer
+  selector:
+    app: userpoc
+  ports:
+    - port: 80
+      targetPort: 8080
+#      nodePort: 30080
+
+#sudo minikube tunnel

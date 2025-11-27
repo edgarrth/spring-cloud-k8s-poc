@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: userpoc
+  cloud:
+    kubernetes:
+      config:
+        enabled: true
+        namespace: default
+        sources:
+          - name: app-config
+
+user:
+  default-role: ${USER_DEFAULT_ROLE:DEFAULT}
+  welcome-email-enabled: ${USER_WELCOME_EMAIL_ENABLED:false}
+
